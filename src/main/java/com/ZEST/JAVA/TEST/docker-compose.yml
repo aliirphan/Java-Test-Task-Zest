@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+
+  app:
+    build: .
+    container_name: product-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/product
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Irphan@1234
+
+volumes:
+  mysql-data:
